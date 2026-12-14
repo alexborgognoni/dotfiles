@@ -167,6 +167,24 @@ in
     };
   };
 
+  wayland.windowManager.hyprland = {
+    settings.config.input.touchpad.tap_to_click = false;
+
+    # Hyprland only exposes button areas and clickfinger. Use libinput's
+    # no-emulation mode on the built-in clickpad so every press is BTN_LEFT.
+    package = pkgs.unstable.hyprland.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        clickfinger='if (Config::mgr()->getDeviceInt(devname, "clickfinger_behavior", "input:touchpad:clickfinger_behavior") == 0)'
+        printf -v replacement '%s\n%s\n%s' \
+          'if (ISTOUCHPAD && devname == "syna801d:00-06cb:cec9-touchpad")' \
+          '                libinput_device_config_click_set_method(LIBINPUTDEV, LIBINPUT_CONFIG_CLICK_METHOD_NONE);' \
+          "            else $clickfinger"
+        substituteInPlace src/managers/input/InputManager.cpp \
+          --replace-fail "$clickfinger" "$replacement"
+      '';
+    });
+  };
+
   # Monitor layouts (port of GNOME's ~/.config/monitors.xml), matched by
   # monitor, not by connector name (those change with docks and the NVIDIA
   # outputs). kanshi applies the profile whose monitors are all connected.

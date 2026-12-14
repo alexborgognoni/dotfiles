@@ -9,6 +9,7 @@
 let
   h = import ./lib.nix { inherit config lib pkgs; };
   standalone = config.my.standalone;
+  hyprland = config.wayland.windowManager.hyprland.package;
 
   # The session's apps start only once the user manager knows the Wayland
   # display and the settings portal answers with a colour scheme. An app
@@ -33,7 +34,7 @@ in
           . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
         fi
         export XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=Hyprland
-        exec ${pkgs.unstable.hyprland}/bin/start-hyprland
+        exec ${hyprland}/bin/start-hyprland --path ${hyprland}/bin/Hyprland
       '')
     ];
 

@@ -37,7 +37,7 @@ in
       # and UWSM manages the session; standalone, Home Manager installs both
       # and its systemd integration starts graphical-session.target.
       # Newest release (the stable channel lags a minor version behind)
-      package = if standalone then pkgs.unstable.hyprland else null;
+      package = lib.mkDefault (if standalone then pkgs.unstable.hyprland else null);
       # Home Manager 26.05 overrides the portal's `hyprland` argument, which the
       # unstable portal no longer takes (it doesn't build against Hyprland)
       portalPackage =
