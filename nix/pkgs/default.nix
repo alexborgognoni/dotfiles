@@ -13,6 +13,9 @@ in
   unstable = import inputs.nixpkgs-unstable {
     inherit (final.stdenv.hostPlatform) system;
     inherit (final) config;
+    # Track these releases without moving the shared unstable lock; drop the
+    # overrides once nixos-unstable catches up.
+    overlays = [ (import ./agent-releases.nix) ];
   };
 
   forgecode = final.callPackage ./forgecode/package.nix { };

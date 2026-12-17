@@ -50,9 +50,14 @@
           "x-scheme-handler/postman" = "Postman.desktop";
         };
         associations.added = lib.mkIf config.my.standalone {
-          "video/mp4" = "mpv.desktop";
+          "video/mp4" = [
+            "vlc.desktop"
+            "mpv.desktop"
+          ];
           "video/x-matroska" = "mpv.desktop";
           "application/x-x509-ca-cert" = "org.gnome.gedit.desktop";
+          "application/vnd.openxmlformats-officedocument.presentationml.presentation" =
+            "libreoffice-impress.desktop";
         };
       };
   };
